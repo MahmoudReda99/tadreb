@@ -160,10 +160,9 @@ export default function App() {
           </div>
 
           <div className="top-nav-center">
-            <span className="offline-pill is-ok">
-              <span>تعمل بدون انترنت</span>
-              <span className="offline-check" aria-hidden="true">✔</span>
-            </span>
+            <div className="signal-brand" title="إدارة الإشارة">
+              <img src="/signal-logo.png" alt="شعار إدارة الإشارة" className="signal-logo" />
+            </div>
           </div>
 
           <div className="top-nav-actions">
@@ -484,7 +483,11 @@ export default function App() {
 
       <footer className="app-footer">
         <div className="app-footer-inner">
-          <span className="footer-right">🔒 جميع البيانات محفوظة محلياً على جهازك فقط</span>
+          <span className="footer-right">
+            <span className="footer-offline-dot" aria-hidden="true">✔</span>
+            <span>تعمل بدون إنترنت · بياناتك محفوظة محلياً</span>
+          </span>
+          <span className="footer-center">© 2026 جميع الحقوق محفوظة</span>
           <span className="footer-left">
             <button type="button" className="footer-about-btn" onClick={() => setShowAbout(true)}>
               <span aria-hidden="true">📖</span>
@@ -546,15 +549,23 @@ export default function App() {
               </div>
               <button type="button" className="modal-close-btn" onClick={() => setShowAbout(false)} aria-label="إغلاق">✕</button>
             </div>
-            <div className="modal-body">
+            <div className="modal-body about-modal-body">
               <p style={{ marginTop: 0 }}>
-                أداة متكاملة تعمل <strong>بدون إنترنت بالكامل</strong> لتخطيط وتنظيم فترة التدريب القتالى على مدار ٢٦ أسبوعاً، وحساب كافة الجداول الرسمية آلياً مع إمكانية التصدير إلى <strong>PDF</strong> و <strong>Word</strong> والطباعة المباشرة.
+                أداة متكاملة تعمل بدون إنترنت بالكامل لتخطيط وتنظيم فترة التدريب القتالى على مدار ٢٦ أسبوعاً، وحساب كافة الجداول الرسمية آلياً مع إمكانية التصدير إلى PDF و Word والطباعة المباشرة.
               </p>
               <ul style={{ margin: '10px 0 0', paddingInlineStart: '20px', lineHeight: 1.8 }}>
                 <li>أجندة التدريب القتالى الملونة وتوزيع الساعات على الموضوعات.</li>
                 <li>جدول الربط الشهرى وتفصيل أسابيع الشهر المختار.</li>
                 <li>المستخرج الأسبوعى وبرنامج تدريب السرية (نموذج ٥٤٦) لجميع أسابيع الشهر.</li>
               </ul>
+              <div className="about-credits">
+                <div className="about-credits-title">إعداد وتطوير</div>
+                <div className="about-credits-names">
+                  <span>نقيب / محمود رضا عبدالله</span>
+                  <span>نقيب / يوسف عبدالوهاب مخدم</span>
+                </div>
+                <div className="about-copyright">© 2026 منظومة أجندة التدريب القتالى — جميع الحقوق محفوظة</div>
+              </div>
             </div>
             <div className="modal-actions">
               <button type="button" className="btn primary" onClick={() => setShowAbout(false)}>حسناً</button>
