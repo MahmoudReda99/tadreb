@@ -14,6 +14,7 @@ import { Inspector } from './ui/Inspector';
 import { AgendaSheet, DistributionSheet, LinkingSheet, MonthDetailSheet, WeeklySheet, TrainingProgramSheet } from './ui/Sheets';
 import { ExportPages, type Model } from './ui/ExportPages';
 import { downloadFullDocx } from './export/fullDocx';
+import { downloadInstructionsDocx } from './export/instructionsDocx';
 import type { Audit } from './engine/audit';
 import { ar } from './ui/format';
 
@@ -130,6 +131,10 @@ export default function App() {
     if (!model) return;
     setExporting(true);
     try { await downloadFullDocx(model); } catch (e) { setError(String(e)); } finally { setExporting(false); }
+  }
+  async function doExportInstructionsWord() {
+    setExporting(true);
+    try { await downloadInstructionsDocx(inst); } catch (e) { setError(String(e)); } finally { setExporting(false); }
   }
 
   const fmtDate = (ts: number) => {
@@ -361,6 +366,21 @@ export default function App() {
                         <span className="export-item-text">
                           <b>تصدير كامل المنظومة (Word .docx)</b>
                           <small>جميع الصفحات والجداول قابلة للتعديل (أفقى + عمودى)</small>
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="export-menu-item"
+                        role="menuitem"
+                        onClick={() => {
+                          setExportMenuOpen(false);
+                          doExportInstructionsWord();
+                        }}
+                      >
+                        <span className="export-item-ico" aria-hidden="true">📋</span>
+                        <span className="export-item-text">
+                          <b>تصدير التعليمات التنظيمية (Word .docx)</b>
+                          <small>وثيقة التعليمات بالأرقام والتواريخ العربية (الهندية)</small>
                         </span>
                       </button>
                     </div>

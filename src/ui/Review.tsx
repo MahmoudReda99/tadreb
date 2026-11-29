@@ -5,6 +5,7 @@ import { LOW } from '../parser/parse';
 import { DAYS_AR, addDays, dowOf, monthNames, weeksByCalendar } from '../engine/dates';
 import { formatDate, parseList, parseNum, toArabic, toLatin, type DateCtx } from './parseInput';
 import { ArabicDatePicker } from './ArabicDatePicker';
+import { downloadInstructionsDocx } from '../export/instructionsDocx';
 
 interface Props {
   inst: Instructions;
@@ -671,7 +672,22 @@ export function Review({ inst, conf, confirmed, notes, rawText, onChange, onConf
   return (
     <FieldCtx.Provider value={{ conf, low, confirm: onConfirmField }}>
     <div className="panel">
-      <div className="bar"><h2>مراجعة التعليمات</h2><button className="btn ghost" onClick={onBack}>رجوع ←</button></div>
+      <div className="bar">
+        <h2>مراجعة التعليمات</h2>
+        <div className="bar-actions">
+          {canAccept && (
+            <button
+              type="button"
+              className="btn"
+              title="تنزيل وثيقة التعليمات التنظيمية بالأرقام العربية"
+              onClick={() => { downloadInstructionsDocx(inst); }}
+            >
+              📝 تنزيل التعليمات
+            </button>
+          )}
+          <button className="btn ghost" onClick={onBack}>رجوع ←</button>
+        </div>
+      </div>
       {notes.length > 0 && <ul className="notes-list">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
       {pending.length > 0 && <p className="hint">عدّل الحقول المظللة أو اضغط «القيمة صحيحة» قبل الحساب.</p>}
       <div className="form">
